@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'demka krutih percev'),
+      home: const MyHomePage(title: 'PLUSPLUSPLUS'),
     );
   }
 }

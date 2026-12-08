@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -41,6 +41,23 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: "build/web"
+
+      # Шаг для создания коммита и отправки изменений
+      - name: Commit and Push changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          
+          # Добавляем файлы сборки или другие изменения
+          git add .
+          
+          # Проверяем наличие изменений перед коммитом
+          if [ -n "$(git status --porcelain)" ]; then
+            git commit -m "chore: automated build update [skip ci]"
+            git push
+          else
+            echo "No changes to commit"
+          fi
 
   deploy:
     environment:
